@@ -258,9 +258,10 @@ _HEX_RUN = re.compile(r"[0-9a-f]{10,}")
 
 
 def auto_generated(label: str) -> bool:
-    """Machine-made labels: CDN nodes, cloud instance ids, hashes (ipv4-i-0cedbed2b44690810-sae001-ix)."""
-    if len(label) >= 20 and re.search(r"\d", label):
-        return True
+    """Machine-made labels: CDN nodes, cloud instance ids, hashes (ipv4-i-0cedbed2b44690810-sae001-ix).
+
+    Only a long hex run with both digits and letters counts; length alone doesn't, or human-named hosts like
+    fne023-westeurope-grafana would be hidden."""
     return any(re.search(r"\d", m) and re.search(r"[a-f]", m) for m in _HEX_RUN.findall(label))
 
 

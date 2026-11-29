@@ -237,7 +237,8 @@ def test_auto_generated_names_are_recognized():
     for label in ("ipv4-i-0cedbed2b44690810-sae001-ix", "ipv6-only-i-06c1508caac15e47f-sae001-ix",
                   "3f2a9c1b7e4d", "a1b2c3d4e5f6g7h8i9j0k1"):
         assert radar.auto_generated(label), label
-    for label in ("staging", "jenkins01", "api-v2", "web-123", "eu-west-1", "deadbeef", "2024", "preprod-us2"):
+    for label in ("staging", "jenkins01", "api-v2", "web-123", "eu-west-1", "deadbeef", "2024", "preprod-us2",
+                  "fne023-westeurope-grafana", "speeds-8163-rs-matching-point", "qe-job-49205015"):
         assert not radar.auto_generated(label), label
     r = Rule("suffix", "nflxvideo.net", "*.nflxvideo.net", True)
     s, why = score("ipv4-i-0cedbed2b44690810-sae001-ix.vocga.nflxvideo.net", r, wildcard=False, pays=True)

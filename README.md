@@ -8,17 +8,46 @@ scope for the HackerOne programs you pick, and alerts you in your terminal the f
 
 Fresh hosts are the ones nobody has tested yet: staging servers, new APIs, forgotten admin panels.
 
-```
-BountyRadar: watching Example Corp (https://hackerone.com/example)
-  14 in-scope rules (9 wildcard, 5 exact, 0 glob), 2 exclusions, 0 hosts already seen, bounties: yes
-  history check: Cert Spotter + crt.sh   min score 0   Ctrl+C to stop
+![BountyRadar catching brand-new hosts live in five HackerOne programs](docs/demo.gif)
 
-[21:04:11] connected, reading Certificate Transparency logs
-[21:06:52] renewal    45  shop.example.com  (certificates since 2025-12-02, 6 earlier)
-[21:09:30] renewal    35  cdn.example.com  (certificates since 2024-08-19, 11 earlier)
-[21:17:03] NEW HOST  80  jenkins-staging.example.com  rule *.example.com  staging+jenkins, bounty-eligible  (no earlier certificate in CT (Cert Spotter + crt.sh))
-⠼ 812,440 certificates (751/s)  |  3 first-seen in scope  |  1 new, 2 renewals, 0 unverified
+*Real detections from the morning of Nov 27, 2026: 12 hosts that had never had a certificate before, found
+among 7.5 million certificates in 3 h 14 min, sped up. Recorded by the BountyRadar server version, which uses the
+same CT stream and history check, and shown in this CLI's output format with this CLI's scoring.*
+
+<details>
+<summary>Terminal output</summary>
+
 ```
+$ python radar.py watch tomtom grab veeam planet-labs 8x8-bounty --only-new
+note: tomtom does not pay bounties
+note: veeam does not pay bounties
+note: planet-labs does not pay bounties
+BountyRadar: watching 5 programs
+  tomtom: 3 in-scope rules (3 wildcard, 0 exact, 0 glob), 0 exclusions, 0 hosts already seen, bounties: no
+  grab: 18 in-scope rules (9 wildcard, 9 exact, 0 glob), 1 exclusions, 0 hosts already seen, bounties: yes
+  veeam: 4 in-scope rules (4 wildcard, 0 exact, 0 glob), 0 exclusions, 0 hosts already seen, bounties: no
+  planet-labs: 4 in-scope rules (4 wildcard, 0 exact, 0 glob), 0 exclusions, 0 hosts already seen, bounties: no
+  8x8-bounty: 91 in-scope rules (44 wildcard, 42 exact, 4 glob), 18 exclusions, 0 hosts already seen, bounties: yes
+  history check: Cert Spotter + crt.sh   min score 30   Ctrl+C to stop
+
+[04:54:45] connecting to ws://localhost:8080/ ...
+[04:54:45] connected, reading Certificate Transparency logs
+[04:55:55] NEW HOST  35  speeds-8163-rs-matching-point.dev.tti-cancun.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev  (no earlier certificate in CT (Cert Spotter + crt.sh))
+[05:39:09] NEW HOST  45  helpcenter.ovo.id  grab  rule *.ovo.id  bounty-eligible  (no earlier certificate in CT (Cert Spotter + crt.sh))
+[05:44:36] NEW HOST  35  fne023-westeurope-prom.ngs-dev.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[05:44:38] NEW HOST  50  fne023-westeurope-grafana.ngs-dev.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev+grafana  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[05:58:38] NEW HOST  35  fne023-westeurope-alert.ngs-dev.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev  (no earlier certificate in CT (Cert Spotter + crt.sh))
+[06:23:32] NEW HOST  35  beholder-next.internal.cloud.veeam.com  veeam  rule *.veeam.com  internal  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[06:52:00] NEW HOST  35  speeds-6077-remove-layer-disco.dev.tti-cancun.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[07:05:05] NEW HOST  35  speeds-6466-speed-near-exit-re.dev.tti-cancun.tomtomgroup.com  tomtom  rule *.tomtomgroup.com  dev  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[07:09:43] NEW HOST  30  alertmanager-fee8268f264bd3f94.traffic-api-dev.tomtom-global.com  tomtom  rule *.tomtom-global.com  dev+api, auto-generated  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+[07:12:00] NEW HOST  30  prometheus-fee8268f264bd3f94.traffic-api-dev.tomtom-global.com  tomtom  rule *.tomtom-global.com  dev+api, auto-generated  (no earlier certificate in CT (Cert Spotter + crt.sh))
+[07:14:47] NEW NAMESPACE  30  *.qe-job-49205015.pw.qualityeng-01.prod.k8s.planet-labs.com  planet-labs  rule *.planet-labs.com  wildcard cert  (no earlier wildcard certificate in Cert Spotter)
+[08:08:01] NEW HOST  65  attendee-api-stage.rekap.8x8.com  8x8-bounty  rule *.rekap.8x8.com  stage+api  (no earlier certificate in Cert Spotter (crt.sh unavailable))
+⠼ 7,544,400 certificates (649/s)  |  14 first-seen in scope (+5 low-score hidden)  |  12 new, 2 renewals, 0 unverified
+```
+
+</details>
 
 ## How it works
 
