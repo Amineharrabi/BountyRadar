@@ -1,0 +1,19 @@
+# certstream-server-go config for the MVP (README explains the two non-default values).
+webserver:
+  listen_addr: "0.0.0.0"
+  listen_port: 8080
+  whitelist: []            # the default 127.0.0.1/8 blocks connections through Docker's port mapping
+  lite_url: "/"
+  full_url: "/full-stream"
+  domains_only_url: "/domains-only"
+prometheus:
+  enabled: false
+general:
+  buffer_sizes:
+    websocket: 100
+    ctlog: 300
+    broadcastmanager: 3000
+    dispatcher: 3000
+  drop_old_logs: true
+  recovery:
+    enabled: false         # true would replay every CT log from index 0

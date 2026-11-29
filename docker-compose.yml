@@ -1,0 +1,9 @@
+# Only dependency: a local certstream server (reads ~40 classic + tiled CT logs, serves a WebSocket on :8080).
+services:
+  certstream:
+    image: 0rickyy0/certstream-server-go:v1.10.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./certstream-config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
